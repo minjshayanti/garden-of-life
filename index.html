@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Garden of Life — A Day in Your Life</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23e9708a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23ffd86b%27/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,10 +17,6 @@
       <svg id="path-layer" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
 
       <header class="hud">
-        <div class="title-block">
-          <h1>The Garden of Life</h1>
-          <p>A Day in Your Life</p>
-        </div>
         <ol id="progress" class="progress" aria-label="Day progress"></ol>
         <div class="clock" aria-label="Time of day">
           <div class="clock-face"><div id="clock-hand" class="clock-hand"></div></div>
@@ -35,38 +32,32 @@
       <p id="feedback" class="feedback"></p>
 
       <div id="reveal-banner" class="reveal-banner" role="status">
-        <h2>The AI has been predicting you all along.</h2>
-        <p>Its sealed guesses now bloom in your garden &mdash; symmetry where it was right, wild growth where you surprised it. From now on, its predictions glow on your path.</p>
+        <h2>The AI was guessing all along!</h2>
+        <p>Now you can see its guesses.</p>
       </div>
 
       <section id="intro" class="overlay intro show" aria-hidden="false">
         <div class="card">
           <h1>The Garden of Life</h1>
           <h2>A Day in Your Life</h2>
-          <p>Live one day, from sunrise to starry night. With every choice, an AI learns your habits and tries to predict your next move.</p>
-          <p>When you follow its prediction, your garden grows in <em>symmetry</em>. When you surprise it, the garden grows <em>wild</em>. Both are beautiful.</p>
-          <p class="question">Can AI predict our lives without inadvertently shaping them?</p>
-          <button id="begin-btn" class="btn" type="button">Begin your day</button>
+          <p>Pick what you&rsquo;d really do, from sunrise to bedtime. An AI will try to guess your next move.</p>
+          <button id="begin-btn" class="btn" type="button">Start my day</button>
         </div>
       </section>
 
       <section id="final" class="overlay final" aria-hidden="true">
-        <h2 class="final-title">Your garden is complete</h2>
         <div class="final-card">
-          <div class="final-accuracy">
-            <div id="final-hidden" class="acc"></div>
-            <div id="final-visible" class="acc"></div>
+          <div class="final-scores">
+            <h2 class="final-title">AI guessed right&hellip;</h2>
+            <div class="final-accuracy">
+              <div id="final-hidden" class="acc"></div>
+              <div id="final-visible" class="acc"></div>
+            </div>
           </div>
-          <div class="final-center">
-            <p id="final-interpretation" class="interpretation"></p>
-            <blockquote class="reflection">&ldquo;Did AI understand you better, or did you start following AI?&rdquo;</blockquote>
+          <div class="final-end">
+            <p class="reflection">Did AI understand you better, or did you start following AI?</p>
             <button id="play-again-btn" class="btn" type="button">Play Again</button>
-            <p class="disclaimer">A playful exploration, not scientific proof of AI influence.</p>
-          </div>
-          <div class="final-journey-wrap">
-            <h3>Your day</h3>
-            <ol id="final-journey" class="final-journey"></ol>
-            <p class="legend"><span class="lg match"></span>matched AI <span class="lg surprise"></span>surprised AI</p>
+            <p class="disclaimer">Just for fun &mdash; not scientific proof of AI influence.</p>
           </div>
         </div>
       </section>

@@ -21,8 +21,8 @@
   'use strict';
 
   var PLOTS = [
-    { x: 190, y: 655 }, { x: 420, y: 600 }, { x: 655, y: 668 }, { x: 890, y: 606 },
-    { x: 1125, y: 670 }, { x: 1360, y: 604 }, { x: 1590, y: 662 }, { x: 1800, y: 606 }
+    { x: 170, y: 655 }, { x: 375, y: 602 }, { x: 580, y: 666 }, { x: 785, y: 606 }, { x: 990, y: 670 },
+    { x: 1195, y: 606 }, { x: 1400, y: 664 }, { x: 1605, y: 602 }, { x: 1800, y: 656 }
   ];
 
   var SKY = {
@@ -33,11 +33,13 @@
     15: { stops: ['#4c92d6', '#a2cdea', '#fde6c0'], tint: ['#ffd59a', 0.08], stars: 0,    clouds: 0.9, fire: 0 },
     17: { stops: ['#5f6fbf', '#f2a77e', '#ffd07a'], tint: ['#ffb060', 0.20], stars: 0,    clouds: 0.75, fire: 0 },
     19: { stops: ['#2f2766', '#b8558f', '#ff9466'], tint: ['#8a4a9a', 0.32], stars: 0.3,  clouds: 0.5, fire: 0.5 },
+    21: { stops: ['#141238', '#3b2a78', '#7a4a9a'], tint: ['#4a3a8a', 0.42], stars: 0.7,  clouds: 0.25, fire: 0.8 },
     22: { stops: ['#070722', '#15124a', '#2c2470'], tint: ['#2a2f78', 0.50], stars: 1,    clouds: 0.12, fire: 1 },
+    23: { stops: ['#05051c', '#120f44', '#29226a'], tint: ['#2a2f78', 0.52], stars: 1,    clouds: 0.1,  fire: 1 },
     24: { stops: ['#05051d', '#141050', '#33287a'], tint: ['#3a3f8a', 0.40], stars: 1,    clouds: 0.1, fire: 1 }
   };
 
-  // Palette: first six follow Scenarios.CATEGORIES order, the rest add diversity.
+  // Palette: first seven follow Scenarios.CATEGORIES order, the rest add diversity.
   var PALETTE = [
     { c: '#b9a6e8', a: '#7d64c9', l: '#f1eaff' }, // rest
     { c: '#ff9a8b', a: '#e0574a', l: '#ffe6e0' }, // move
@@ -50,7 +52,7 @@
     { c: '#845ec2', a: '#4b2c8a', l: '#ebe0ff' },
     { c: '#ff9671', a: '#d2542a', l: '#ffe7dc' }
   ];
-  var CAT_INDEX = { rest: 0, move: 1, nourish: 2, focus: 3, social: 4, leisure: 5 };
+  var CAT_INDEX = { rest: 0, move: 1, nourish: 2, focus: 3, social: 4, leisure: 5, screen: 6 };
 
   var svgEl = null;
   var nodes = {};

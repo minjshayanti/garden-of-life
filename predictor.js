@@ -8,6 +8,7 @@
  *            (only past steps; never includes the current one)
  *   step:    0-based index of the stage being predicted
  *
+ * Default priors live in scenarios.js (activity.typical per stage).
  * Placeholder model: score = time-of-day prior
  *                          + affinity for categories the player picked before
  *                          + bonus for repeating an exact activity

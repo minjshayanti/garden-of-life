@@ -9,13 +9,13 @@
  *
  * GAME STATE (passed to renderGarden):
  *   { step, history, prediction, predictionVisible, currentLocation, finished }
- *     step               0..8 — index of the current stage (8 once finished)
+ *     step               0..9 — index of the current stage (9 once finished)
  *     history            [{ step, choice, prediction, match, predictionVisible }]
  *     prediction         activity id predicted for the current step (recorded
  *                        BEFORE the player chooses), null when finished
  *     predictionVisible  whether the current prediction is shown to the player
  *     currentLocation    id of the last chosen activity ('start' at dawn)
- *     finished           true after the 10 PM choice
+ *     finished           true after the last (11 PM) choice
  *
  * Pure logic lives in GameEngine.{createState,newGame,choose,computeAccuracy};
  * the DOM controller below drives the exhibition UI.
@@ -27,9 +27,10 @@
   var ADVANCE_DELAY_MS = 1900;
   var STAGE_W = 1920;
   var STAGE_H = 1080;
-  var SLOT_X = [560, 960, 1360];
-  var SLOT_Y = 845;
-  var TRAVELER_Y = 1020;
+  var SLOT_X = [500, 960, 1420];
+  var SLOT_Y = 850;
+  var TRAVELER_Y = 1040;
+  var SURPRISE_QUIPS = ['Plot twist!', 'You surprised me!'];
 
   /* ---------------------------------------------------------------- logic */
 
@@ -147,18 +148,13 @@
       S.CATEGORIES[activity.category].color + '"/></svg>';
   }
 
-  function activityLabel(step, id) {
-    var act = S.getActivity(step, id);
-    return act ? act.label : id;
-  }
-
   function renderProgress() {
     els.progress.innerHTML = S.STAGES.map(function (stage, i) {
       var cls = ['dot'];
       if (i < S.HIDDEN_PREDICTIONS) cls.push('dot-hidden'); else cls.push('dot-visible');
       if (i < state.step) cls.push('done');
       if (i === state.step && !state.finished) cls.push('current');
-      return '<li class="' + cls.join(' ') + '"><span>' + stage.time + '</span></li>';
+      return '<li class="' + cls.join(' ') + '" aria-label="' + stage.time + '"></li>';
     }).join('');
   }
 
@@ -174,7 +170,7 @@
   function drawPredictionPath(slot) {
     if (slot < 0) { els.pathLayer.innerHTML = ''; return; }
     var from = travelerPos(lastSlot);
-    var to = { x: SLOT_X[slot], y: SLOT_Y + 95 };
+    var to = { x: SLOT_X[slot], y: SLOT_Y + 110 };
     var midX = (from.x + to.x) / 2 + (to.x === from.x ? 120 : 0);
     var midY = Math.max(from.y, to.y) + 40;
     var d = 'M' + from.x + ',' + from.y + ' Q' + midX + ',' + midY + ' ' + to.x + ',' + to.y;
@@ -202,22 +198,22 @@
       btn.style.left = SLOT_X[i] + 'px';
       btn.style.top = SLOT_Y + 'px';
       var predicted = state.predictionVisible && act.id === state.prediction;
-      btn.setAttribute('aria-label', act.label + (predicted ? ' (AI predicts this)' : ''));
+      btn.setAttribute('aria-label', act.label + (predicted ? ' (AI\u2019s guess)' : ''));
       if (predicted) { btn.classList.add('predicted'); predictedSlot = i; }
       btn.innerHTML =
         '<span class="activity-island"></span>' +
         '<span class="activity-art">' + artFor(act) + '</span>' +
         '<span class="activity-label">' + act.label + '</span>' +
-        (predicted ? '<span class="ai-tag">AI predicts</span>' : '');
+        (predicted ? '<span class="ai-tag">AI\u2019s guess</span>' : '');
       btn.addEventListener('click', function () { onChoose(act.id, i); });
       els.activities.appendChild(btn);
       later(function () { btn.classList.add('shown'); }, 60 + i * 120);
     });
 
     els.aiStatus.className = 'ai-status ' + (state.predictionVisible ? 'visible' : 'hidden');
-    els.aiStatus.innerHTML = state.predictionVisible
-      ? '<b>The AI is watching openly.</b> Its prediction glows along your path.'
-      : '<b>The AI is quietly guessing.</b> Its prediction is sealed until later.';
+    els.aiStatus.textContent = state.predictionVisible
+      ? 'AI\u2019s guess is glowing'
+      : 'AI is guessing in secret';
 
     drawPredictionPath(predictedSlot);
     placeTraveler(lastSlot);
@@ -230,14 +226,12 @@
   }
 
   function feedbackText(record) {
-    if (!record.predictionVisible) {
-      return { cls: 'neutral', text: 'A sealed seed settles into the soil\u2026' };
-    }
-    var predicted = activityLabel(record.step, record.prediction);
+    if (!record.predictionVisible) return { cls: 'neutral', text: 'Planted!' };
     if (record.match) {
-      return { cls: 'match', text: 'The AI predicted \u201c' + predicted + '\u201d \u2014 and you followed. Symmetry blooms.' };
+      var act = S.getActivity(record.step, record.choice);
+      return { cls: 'match', text: (act && act.quip) || 'Called it!' };
     }
-    return { cls: 'surprise', text: 'The AI predicted \u201c' + predicted + '\u201d \u2014 you surprised it. Wild growth unfurls.' };
+    return { cls: 'surprise', text: SURPRISE_QUIPS[record.step % SURPRISE_QUIPS.length] };
   }
 
   function onChoose(id, slot) {
@@ -277,22 +271,9 @@
     later(function () { els.banner.classList.remove('show'); }, 5200);
   }
 
-  function ring(percent, cls) {
-    var r = 70;
-    var c = 2 * Math.PI * r;
-    var off = c * (1 - percent / 100);
-    return '<svg class="ring ' + cls + '" viewBox="0 0 180 180">' +
-      '<circle class="ring-bg" cx="90" cy="90" r="' + r + '"/>' +
-      '<circle class="ring-fg" cx="90" cy="90" r="' + r + '" stroke-dasharray="' + c.toFixed(1) +
-      '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 90 90)"/>' +
-      '<text x="90" y="100">' + percent + '%</text></svg>';
-  }
-
-  function interpretation(acc) {
-    var diff = acc.visible.percent - acc.hidden.percent;
-    if (diff >= 20) return 'You matched the AI more often once you could see its guesses.';
-    if (diff <= -20) return 'Seeing the AI\u2019s guesses made you wander away from them.';
-    return 'Seeing the AI\u2019s guesses barely changed how often you matched it.';
+  function metric(summary, label) {
+    return '<div class="acc-num">' + summary.matches + '<span>/' + summary.total + '</span></div>' +
+      '<div class="acc-label">' + label + '</div>';
   }
 
   function showFinal() {
@@ -305,23 +286,10 @@
     els.feedback.className = 'feedback';
     els.aiStatus.className = 'ai-status off';
     els.traveler.classList.add('away');
+    els.stage.classList.add('is-final');
 
-    els.finalHidden.innerHTML = ring(acc.hidden.percent, 'hidden') +
-      '<div class="acc-label">Hidden predictions</div>' +
-      '<div class="acc-detail">' + acc.hidden.matches + ' of ' + acc.hidden.total + ' matched</div>';
-    els.finalVisible.innerHTML = ring(acc.visible.percent, 'visible') +
-      '<div class="acc-label">Visible predictions</div>' +
-      '<div class="acc-detail">' + acc.visible.matches + ' of ' + acc.visible.total + ' matched</div>';
-    els.finalInterpretation.textContent = interpretation(acc);
-
-    els.finalJourney.innerHTML = state.history.map(function (h) {
-      var stage = S.getStage(h.step);
-      return '<li class="' + (h.match ? 'match' : 'surprise') + (h.predictionVisible ? '' : ' was-hidden') + '">' +
-        '<span class="j-time">' + stage.time + '</span>' +
-        '<span class="j-choice">' + activityLabel(h.step, h.choice) + '</span>' +
-        '<span class="j-pred">AI: ' + activityLabel(h.step, h.prediction) + '</span>' +
-        '</li>';
-    }).join('');
+    els.finalHidden.innerHTML = metric(acc.hidden, 'Hidden guesses');
+    els.finalVisible.innerHTML = metric(acc.visible, 'Visible guesses');
 
     els.final.classList.add('show');
     els.final.setAttribute('aria-hidden', 'false');
@@ -336,6 +304,7 @@
     els.final.setAttribute('aria-hidden', 'true');
     els.banner.classList.remove('show');
     els.traveler.classList.remove('away');
+    els.stage.classList.remove('is-final');
     safeRenderGarden();
     renderStage();
   }
@@ -378,9 +347,7 @@
       intro: $('intro'),
       final: $('final'),
       finalHidden: $('final-hidden'),
-      finalVisible: $('final-visible'),
-      finalInterpretation: $('final-interpretation'),
-      finalJourney: $('final-journey')
+      finalVisible: $('final-visible')
     };
     fitStage();
     global.addEventListener('resize', fitStage);

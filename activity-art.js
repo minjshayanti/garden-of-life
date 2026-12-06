@@ -32,6 +32,55 @@
   };
 
   var ART = {
+    dog: svg(
+      '<ellipse cx="100" cy="176" rx="74" ry="10" fill="#000" opacity=".12"/>' +
+      '<path d="M150,96 C162,70 178,66 186,58" fill="none" stroke="#c76e93" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M46,118 C46,92 70,84 104,86 C138,88 152,100 150,124 C148,146 128,152 100,152 C70,152 46,144 46,118Z" fill="url(#aa-gold)" stroke="#b77a2a" stroke-width="2"/>' +
+      '<path d="M60,146 L58,172 M84,150 L84,174 M118,150 L118,174 M140,144 L144,170" stroke="#b77a2a" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M150,112 C168,98 176,84 170,70" fill="none" stroke="#b77a2a" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="54" cy="86" r="30" fill="url(#aa-gold)" stroke="#b77a2a" stroke-width="2"/>' +
+      '<path d="M30,70 C14,74 14,104 28,106 C36,96 38,82 30,70Z" fill="url(#aa-coffee)"/>' +
+      '<path d="M70,62 C84,56 92,82 82,92 C74,84 68,74 70,62Z" fill="url(#aa-coffee)"/>' +
+      '<ellipse cx="34" cy="96" rx="10" ry="8" fill="url(#aa-cream)"/><circle cx="27" cy="92" r="4" fill="#3b2a24"/>' +
+      '<circle cx="50" cy="80" r="4" fill="#3b2a24"/><circle cx="51" cy="78.5" r="1.4" fill="#fff"/>' +
+      '<path d="M36,104 q6,8 14,4" fill="none" stroke="#3b2a24" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M46,106 q4,10 10,6" fill="#e86a9a"/>' +
+      '<path d="M72,108 Q100,118 128,108" fill="none" stroke="#c76e93" stroke-width="6"/><circle cx="100" cy="116" r="5" fill="url(#aa-gold)" stroke="#c98128"/>' +
+      leaf(150, 40, -30, 0.7) + '<g transform="translate(176 54)"><circle r="9" fill="url(#aa-pink)"/><circle r="3.5" fill="url(#aa-gold)"/></g>'),
+
+    reels: svg(
+      '<circle cx="100" cy="96" r="72" fill="url(#aa-glow)" opacity=".7"/>' +
+      '<ellipse cx="100" cy="182" rx="50" ry="8" fill="#000" opacity=".12"/>' +
+      '<rect x="56" y="20" width="88" height="156" rx="18" fill="#3b2a4a" stroke="#1f1530" stroke-width="2"/>' +
+      '<rect x="63" y="34" width="74" height="126" rx="10" fill="url(#aa-pink)"/>' +
+      '<path d="M88,76 L120,96 L88,116Z" fill="#fff" opacity=".95"/>' +
+      '<rect x="88" y="25" width="24" height="4" rx="2" fill="#1f1530"/>' +
+      '<g fill="url(#aa-red)"><path d="M150,58 c0,-8 10,-10 13,-3 c3,-7 13,-5 13,3 c0,9 -13,15 -13,19 c0,-4 -13,-10 -13,-19Z"/><path d="M26,96 c0,-6 8,-8 10,-2 c2,-6 10,-4 10,2 c0,7 -10,11 -10,14 c0,-3 -10,-7 -10,-14Z"/></g>' +
+      '<g fill="#fff3b0"><path d="M160,118 l3,6 6,1 -5,4 2,6 -6,-4 -6,4 2,-6 -5,-4 6,-1Z"/><path d="M38,40 l3,6 6,1 -5,4 2,6 -6,-4 -6,4 2,-6 -5,-4 6,-1Z"/></g>' +
+      '<path d="M70,148 L130,148" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><path d="M70,148 L104,148" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'),
+
+    calendar: svg(
+      '<ellipse cx="100" cy="178" rx="72" ry="9" fill="#000" opacity=".12"/>' +
+      '<rect x="32" y="44" width="136" height="128" rx="16" fill="url(#aa-cream)" stroke="#a97c4c" stroke-width="2"/>' +
+      '<path d="M32,60 a16,16 0 0,1 16,-16 L152,44 a16,16 0 0,1 16,16 L168,78 L32,78Z" fill="url(#aa-red)"/>' +
+      '<rect x="58" y="30" width="10" height="28" rx="5" fill="#7a5a4a"/><rect x="132" y="30" width="10" height="28" rx="5" fill="#7a5a4a"/>' +
+      '<g fill="#d9c2a8"><rect x="48" y="92" width="20" height="16" rx="4"/><rect x="76" y="92" width="20" height="16" rx="4"/><rect x="132" y="92" width="20" height="16" rx="4"/>' +
+      '<rect x="48" y="118" width="20" height="16" rx="4"/><rect x="104" y="118" width="20" height="16" rx="4"/><rect x="132" y="118" width="20" height="16" rx="4"/>' +
+      '<rect x="48" y="144" width="20" height="16" rx="4"/><rect x="76" y="144" width="20" height="16" rx="4"/><rect x="104" y="144" width="20" height="16" rx="4"/></g>' +
+      '<rect x="104" y="92" width="20" height="16" rx="4" fill="url(#aa-gold)"/><rect x="76" y="118" width="20" height="16" rx="4" fill="url(#aa-lilac)"/><rect x="132" y="144" width="20" height="16" rx="4" fill="url(#aa-pink)"/>' +
+      '<path d="M104,100 l6,6 10,-12" fill="none" stroke="#6a3d08" stroke-width="3" stroke-linecap="round"/>' +
+      leaf(158, 40, -40, 0.7) + '<g transform="translate(176 34)"><circle r="10" fill="url(#aa-pink)"/><circle r="4" fill="url(#aa-gold)"/></g>'),
+
+    stocks: svg(
+      '<circle cx="150" cy="44" r="30" fill="url(#aa-glow)"/>' +
+      '<ellipse cx="100" cy="178" rx="74" ry="9" fill="#000" opacity=".12"/>' +
+      '<rect x="26" y="52" width="148" height="116" rx="16" fill="url(#aa-screen)" stroke="#2a7a6f" stroke-width="3"/>' +
+      '<g fill="#fff" opacity=".7"><rect x="44" y="120" width="16" height="34" rx="3"/><rect x="70" y="104" width="16" height="50" rx="3"/><rect x="96" y="112" width="16" height="42" rx="3"/><rect x="122" y="88" width="16" height="66" rx="3"/><rect x="148" y="74" width="12" height="80" rx="3"/></g>' +
+      '<path d="M40,128 L72,100 L98,114 L128,80 L156,64" fill="none" stroke="#e2384d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M142,58 L164,56 L160,78Z" fill="#e2384d"/>' +
+      '<g transform="translate(164 30)"><path d="M0,-16 C10,-6 10,10 0,18 C-10,10 -10,-6 0,-16Z" fill="url(#aa-cream)" stroke="#a97c4c"/><circle cy="-2" r="4" fill="url(#aa-blue)"/><path d="M-5,16 L0,26 L5,16Z" fill="url(#aa-gold)"/></g>' +
+      '<g fill="url(#aa-gold)" stroke="#c98128"><ellipse cx="44" cy="176" rx="14" ry="5"/><ellipse cx="44" cy="170" rx="14" ry="5"/><ellipse cx="44" cy="164" rx="14" ry="5"/></g>'),
+
     sleep: svg(
       '<circle cx="150" cy="44" r="18" fill="url(#aa-glow)"/>' +
       '<path d="M156,30 a16,16 0 1,0 6,26 a12,12 0 1,1 -6,-26Z" fill="#fff4c2"/>' +
