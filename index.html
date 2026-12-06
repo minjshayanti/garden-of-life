@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Garden of Life — A Day in Your Life</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" aria-live="polite">
+      <!-- garden.js owns everything inside #garden -->
+      <svg id="garden" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-label="Your garden"></svg>
+
+      <svg id="path-layer" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+      <header class="hud">
+        <div class="title-block">
+          <h1>The Garden of Life</h1>
+          <p>A Day in Your Life</p>
+        </div>
+        <ol id="progress" class="progress" aria-label="Day progress"></ol>
+        <div class="clock" aria-label="Time of day">
+          <div class="clock-face"><div id="clock-hand" class="clock-hand"></div></div>
+          <div id="clock-time" class="clock-time">7 AM</div>
+        </div>
+      </header>
+
+      <p id="prompt" class="prompt"></p>
+      <p id="ai-status" class="ai-status off"></p>
+
+      <div id="activities" class="activities"></div>
+      <div id="traveler" class="traveler" aria-hidden="true"><span></span></div>
+      <p id="feedback" class="feedback"></p>
+
+      <div id="reveal-banner" class="reveal-banner" role="status">
+        <h2>The AI has been predicting you all along.</h2>
+        <p>Its sealed guesses now bloom in your garden &mdash; symmetry where it was right, wild growth where you surprised it. From now on, its predictions glow on your path.</p>
+      </div>
+
+      <section id="intro" class="overlay intro show" aria-hidden="false">
+        <div class="card">
+          <h1>The Garden of Life</h1>
+          <h2>A Day in Your Life</h2>
+          <p>Live one day, from sunrise to starry night. With every choice, an AI learns your habits and tries to predict your next move.</p>
+          <p>When you follow its prediction, your garden grows in <em>symmetry</em>. When you surprise it, the garden grows <em>wild</em>. Both are beautiful.</p>
+          <p class="question">Can AI predict our lives without inadvertently shaping them?</p>
+          <button id="begin-btn" class="btn" type="button">Begin your day</button>
+        </div>
+      </section>
+
+      <section id="final" class="overlay final" aria-hidden="true">
+        <h2 class="final-title">Your garden is complete</h2>
+        <div class="final-card">
+          <div class="final-accuracy">
+            <div id="final-hidden" class="acc"></div>
+            <div id="final-visible" class="acc"></div>
+          </div>
+          <div class="final-center">
+            <p id="final-interpretation" class="interpretation"></p>
+            <blockquote class="reflection">&ldquo;Did AI understand you better, or did you start following AI?&rdquo;</blockquote>
+            <button id="play-again-btn" class="btn" type="button">Play Again</button>
+            <p class="disclaimer">A playful exploration, not scientific proof of AI influence.</p>
+          </div>
+          <div class="final-journey-wrap">
+            <h3>Your day</h3>
+            <ol id="final-journey" class="final-journey"></ol>
+            <p class="legend"><span class="lg match"></span>matched AI <span class="lg surprise"></span>surprised AI</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="scenarios.js"></script>
+  <script src="predictor.js"></script>
+  <script src="activity-art.js"></script>
+  <script src="garden.js"></script>
+  <script src="game-engine.js"></script>
+</body>
+</html>
