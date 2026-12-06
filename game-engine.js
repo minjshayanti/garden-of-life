@@ -201,8 +201,8 @@
       btn.dataset.slot = String(i);
       btn.style.left = SLOT_X[i] + 'px';
       btn.style.top = SLOT_Y + 'px';
-      btn.setAttribute('aria-label', act.label);
       var predicted = state.predictionVisible && act.id === state.prediction;
+      btn.setAttribute('aria-label', act.label + (predicted ? ' (AI predicts this)' : ''));
       if (predicted) { btn.classList.add('predicted'); predictedSlot = i; }
       btn.innerHTML =
         '<span class="activity-island"></span>' +
