@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Garden of Life — A Day in Your Life</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23e9708a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23ffd86b%27/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="viewport">
+    <main id="stage" aria-live="polite">
+      <!-- garden.js owns everything inside #garden -->
+      <svg id="garden" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-label="Your garden"></svg>
+
+      <svg id="path-layer" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+
+      <header class="hud">
+        <ol id="progress" class="progress" aria-label="Day progress"></ol>
+        <div class="clock" aria-label="Time of day">
+          <div class="clock-face"><div id="clock-hand" class="clock-hand"></div></div>
+          <div id="clock-time" class="clock-time">7 AM</div>
+        </div>
+      </header>
+
+      <p id="prompt" class="prompt"></p>
+      <p id="ai-status" class="ai-status off"></p>
+
+      <div id="activities" class="activities"></div>
+      <div id="traveler" class="traveler" aria-hidden="true"><span></span></div>
+      <p id="feedback" class="feedback"></p>
+
+      <div id="reveal-banner" class="reveal-banner" role="status">
+        <h2>The AI was guessing all along!</h2>
+        <p>Now you can see its guesses.</p>
+      </div>
+
+      <section id="intro" class="overlay intro show" aria-hidden="false">
+        <div class="card">
+          <h1>The Garden of Life</h1>
+          <h2>A Day in Your Life</h2>
+          <p>Pick what you&rsquo;d really do, from sunrise to bedtime. An AI will try to guess your next move.</p>
+          <button id="begin-btn" class="btn" type="button">Start my day</button>
+        </div>
+      </section>
+
+      <section id="final" class="overlay final" aria-hidden="true">
+        <div class="final-card">
+          <div class="final-scores">
+            <h2 class="final-title">AI guessed right&hellip;</h2>
+            <div class="final-accuracy">
+              <div id="final-hidden" class="acc"></div>
+              <div id="final-visible" class="acc"></div>
+            </div>
+          </div>
+          <div class="final-end">
+            <p class="reflection">Did AI understand you better, or did you start following AI?</p>
+            <button id="play-again-btn" class="btn" type="button">Play Again</button>
+            <p class="disclaimer">Just for fun &mdash; not scientific proof of AI influence.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="scenarios.js"></script>
+  <script src="predictor.js"></script>
+  <script src="activity-art.js"></script>
+  <script src="garden.js"></script>
+  <script src="game-engine.js"></script>
+</body>
+</html>
